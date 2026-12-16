@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="heading">
+  <div><h1>My Tasks</h1><p class="muted">Organise your work in one place.</p></div>
+  <a class="button" href="{{ url_for('task_form') }}">+ Add task</a>
+</div>
+<form class="filters" method="get">
+  <input name="search" placeholder="Search task title" value="{{ search }}">
+  <select name="priority">
+    <option value="">All priorities</option>
+    {% for p in ["Low", "Medium", "High"] %}<option value="{{ p }}" {% if priority == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+  </select>
+  <select name="status">
+    <option value="">All statuses</option>
+    {% for s in ["Pending", "Complete"] %}<option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button>Apply</button><a href="{{ url_for('tasks') }}">Clear</a>
+</form>
+{% if tasks %}
+<div class="task-list">
+{% for task in tasks %}
+<article class="task {% if task.status == 'Complete' %}done{% endif %}">
+  <div class="task-top">
+    <div><h3>{{ task.title }}</h3><p>{{ task.description or "No description" }}</p></div>
+    <span class="priority {{ task.priority|lower }}">{{ task.priority }}</span>
+  </div>
+  <div class="meta">
+    <span>{{ task.category }}</span><span>{{ task.status }}</span>
+    <span>{% if task.due_date %}Due {{ task.due_date }}{% else %}No due date{% endif %}</span>
+    {% if task.status != "Complete" and task.due_date and task.due_date < today %}
+      <strong class="overdue">Overdue</strong>
+    {% elif task.status != "Complete" and task.due_date == today %}
+      <strong class="today">Due today</strong>
+    {% endif %}
+  </div>
+  <div class="actions">
+    <a href="{{ url_for('task_form', task_id=task.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}">
+      <button class="link-btn">{{ "Reopen" if task.status == "Complete" else "Mark complete" }}</button>
+    </form>
+    <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}" onsubmit="return confirm('Delete this task?')">
+      <button class="link-btn danger">Delete</button>
+    </form>
+  </div>
+</article>
+{% endfor %}
+</div>
+{% else %}
+<section class="panel empty"><h2>No tasks found</h2><p class="muted">Add a task or change your filters.</p></section>
+{% endif %}
+{% endblock %}

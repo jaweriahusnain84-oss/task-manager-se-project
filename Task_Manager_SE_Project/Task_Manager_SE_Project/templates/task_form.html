@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ "Edit task" if task else "Add task" }}</h1>
+  <form method="post">
+    <label>Title *</label>
+    <input name="title" maxlength="120" required value="{{ task.title if task else '' }}">
+    <label>Description</label>
+    <textarea name="description" rows="4">{{ task.description if task else '' }}</textarea>
+    <label>Priority</label>
+    <select name="priority">
+      {% for p in ["Low", "Medium", "High"] %}
+      <option value="{{ p }}" {% if task and task.priority == p %}selected{% elif not task and p == "Medium" %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+    <label>Due date</label>
+    <input type="date" name="due_date" value="{{ task.due_date if task and task.due_date else '' }}">
+    <label>Category</label>
+    <input name="category" maxlength="40" value="{{ task.category if task else 'Personal' }}">
+    <button>Save task</button> <a href="{{ url_for('tasks') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

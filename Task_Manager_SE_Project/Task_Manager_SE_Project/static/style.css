@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#20283a;font:16px Arial,sans-serif}
+header{background:#233f63;color:white;padding:18px max(5%,calc((100% - 1000px)/2));display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:bold;color:white;text-decoration:none}
+nav{display:flex;gap:20px;align-items:center}nav a{color:white}
+main{max-width:900px;margin:38px auto;padding:0 18px}
+.panel,.task{background:white;border:1px solid #e1e6ef;border-radius:12px;padding:24px;box-shadow:0 3px 12px #1c2b4410}
+.narrow{max-width:480px;margin:30px auto}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{margin:0 0 8px}h3{margin:0 0 8px}
+.muted,.task p{color:#69758a}
+.button,button{background:#315d8a;color:white;border:0;border-radius:7px;padding:11px 16px;text-decoration:none;cursor:pointer;font-size:15px}
+form label{display:block;margin:16px 0 6px;font-weight:bold}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:7px;font:inherit;background:white}
+form button{margin-top:18px}
+.filters{display:flex;gap:10px;align-items:center;margin:20px 0}
+.filters input{flex:2}.filters select{flex:1}.filters button{margin:0}
+.task-list{display:grid;gap:14px}
+.task-top{display:flex;justify-content:space-between;gap:12px}
+.task p{margin:0 0 12px}
+.priority{padding:5px 10px;border-radius:20px;font-size:13px;height:max-content;background:#edf0f5}
+.priority.high{background:#ffe7e7;color:#a12e2e}.priority.medium{background:#fff1d8;color:#8a5a00}.priority.low{background:#e4f5eb;color:#236b42}
+.meta,.actions{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#68758a;margin-top:12px}
+.actions{border-top:1px solid #edf0f4;padding-top:12px}
+.actions form{margin:0}.actions a,.link-btn{color:#315d8a;text-decoration:none;background:none;padding:0;margin:0;font:inherit}
+.danger,.overdue{color:#b52c2c}.today{color:#9b6900}
+.done h3{text-decoration:line-through;color:#758094}
+.flash{padding:12px;border-radius:7px;margin-bottom:15px}
+.success{background:#e5f5eb;color:#236b42}.error{background:#ffe7e7;color:#a12e2e}
+.empty{text-align:center}
+@media(max-width:650px){.filters{flex-direction:column;align-items:stretch}.heading{align-items:flex-start;gap:12px}main{margin:22px auto}}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Welcome back</h1><p class="muted">Log in to manage your tasks.</p>
+  <form method="post">
+    <label>Email</label><input type="email" name="email" required>
+    <label>Password</label><input type="password" name="password" required>
+    <button>Log in</button>
+  </form>
+  <p>New user? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+{% endblock %}

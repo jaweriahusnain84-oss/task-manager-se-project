@@ -1,0 +1,26 @@
+TASK MANAGER — SIMPLE ERD DESCRIPTION
+
+The database contains only two entities: USER and TASK.
+
+USER
+- id (Primary Key)
+- name
+- email (Unique)
+- password_hash
+
+TASK
+- id (Primary Key)
+- user_id (Foreign Key referencing USER.id)
+- title
+- description
+- priority
+- due_date
+- status
+- category
+
+RELATIONSHIP
+- One USER can have many TASK records.
+- Each TASK belongs to one USER.
+
+Note: Category is stored as a simple text field inside TASK. A separate
+CATEGORY table and a NOTIFICATION table are not part of this version.
